@@ -8,7 +8,7 @@ App (PWA) para o dono de uma barbearia controlar o caixa pelo celular e receber 
 
 **[Abrir o app do barbeiro](https://edsonrafaeldossantos10-oss.github.io/portfolio-barbearia/)** · **[Abrir a tela de agendamento do cliente](https://edsonrafaeldossantos10-oss.github.io/portfolio-barbearia/agendar.html)**
 
-Para testar o app do barbeiro: crie uma conta com qualquer e-mail (ela só existe no seu navegador) e toque em **"Ver como fica com dados de exemplo"**.
+Para testar o app do barbeiro: crie uma conta com qualquer e-mail (ela só existe no seu navegador) e toque em **"Ver como fica com dados de exemplo"**. Depois experimente o botão **"Lançar por voz"** (precisa de internet e da permissão do microfone; sem microfone, dá para digitar a frase).
 
 ---
 
@@ -20,6 +20,8 @@ O barbeiro trabalha sozinho, com as mãos ocupadas, e anotava atendimentos e des
 
 **App do barbeiro (instalável no celular, funciona sem internet):**
 - Registro de atendimento e de despesa em poucos toques.
+- **Lançamento por voz:** o barbeiro fala "fiz dois cortes de 40 no pix e uma barba de 30 no dinheiro, paguei 120 de energia" e o app separa entradas e saídas, itens, quantidades, valores e pagamento. Ele confere a lista e salva.
+- **Fotos dos cortes:** galeria com os trabalhos feitos, por serviço, com botão de compartilhar.
 - Resultado do período (faturamento menos despesas), comparação com o mês anterior, ticket médio e atendimentos.
 - Histórico, relatórios e cadastro de serviços e produtos.
 - PIN rápido para abrir o app e backup dos dados.
@@ -32,7 +34,9 @@ O barbeiro trabalha sozinho, com as mãos ocupadas, e anotava atendimentos e des
 
 | Parte | Tecnologia |
 |---|---|
-| App | HTML, CSS e JavaScript puro em arquivo único, PWA com service worker (funciona offline) |
+| App | HTML, CSS e JavaScript puro, sem framework, PWA com service worker (funciona offline) |
+| Voz | Web Speech API do navegador para transcrever e um interpretador próprio em português (`voz.js`), sem serviço pago |
+| Fotos | Reduzidas no aparelho e guardadas em IndexedDB (`cortes.js`) |
 | Dados no aparelho | localStorage com fila de sincronização, para não perder nada sem internet |
 | Banco na versão real | Supabase (PostgreSQL) com Row Level Security: cada barbearia só enxerga os próprios dados |
 | Agendamento | Página pública separada, que chama funções do banco (RPC) sem expor as tabelas |
@@ -41,6 +45,7 @@ O barbeiro trabalha sozinho, com as mãos ocupadas, e anotava atendimentos e des
 ### O que mudou nesta demonstração
 
 - O app roda em **modo local**: sem banco de dados e sem login real.
+- As fotos da galeria de exemplo são de banco de imagens.
 - A tela de agendamento responde com **horários fictícios** e não grava nenhum pedido.
 - As chaves de armazenamento e o cache do service worker têm nomes próprios, para não interferir em outros apps no mesmo endereço.
 
